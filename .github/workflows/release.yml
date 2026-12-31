@@ -28,11 +28,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Check whether this version is already released
+      - name: Check whether this version is already published
         id: version
         run: |
           version=$(jq -r .version manifest.json)
-          released=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate --jq '.[].tag_name')
+          released=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate --jq '.[] | select(.draft | not) | .tag_name')
           echo "version=$version" >> "$GITHUB_OUTPUT"
           if grep -qxF "$version" <<< "$released"; then
             echo "$version is already released"
