@@ -11,6 +11,7 @@ import { iconInfo } from './ui/icons';
 import { LintConfirmationModal } from './ui/modals/lint-confirmation-modal';
 import { SettingTab } from './ui/settings';
 import { escapeRegExp, urlRegex, wordSplitterRegex } from './utils/regex';
+import { warnIfOriginalLinterIsEnabled } from './enhanced/ui/conflict-notice';
 import { getTextInLanguage, LanguageStringKey, setLanguage } from './lang/helpers';
 import { RuleAliasSuggest } from './cm6/rule-alias-suggester';
 import { AfterFileChangeLintTimes, DEFAULT_SETTINGS, LinterSettings, moveDefaultArrayStyleToCommonStyles } from './settings-data';
@@ -98,6 +99,7 @@ export default class LinterPlugin extends Plugin {
     logInfo(getTextInLanguage('logs.plugin-load'));
 
     this.isEnabled = true;
+    warnIfOriginalLinterIsEnabled(this.app);
 
     for (const key in iconInfo) {
       const svg = iconInfo[key];

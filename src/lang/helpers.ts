@@ -11,7 +11,7 @@ import fr from './locale/fr';
 import hi from './locale/hi';
 import id from './locale/id';
 import it from './locale/it';
-import ja from './locale/ja';
+import ja from '../enhanced/locale/ja';
 import ko from './locale/ko';
 import nl from './locale/nl';
 import no from './locale/no';

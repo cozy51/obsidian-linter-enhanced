@@ -24,9 +24,9 @@ test-vault/.obsidian/*.json
 !test-vault/.obsidian/community-plugins.json
 # plugins
 !test-vault/.obsidian/plugins/hot-reload/*
-test-vault/.obsidian/plugins/obsidian-linter/*
-!test-vault/.obsidian/plugins/obsidian-linter/.hotreload
-!test-vault/.obsidian/plugins/obsidian-linter/data.json
+test-vault/.obsidian/plugins/linter-enhanced/*
+!test-vault/.obsidian/plugins/linter-enhanced/.hotreload
+!test-vault/.obsidian/plugins/linter-enhanced/data.json
 test-vault/.obsidian/plugins/table-editor-obsidian/*
 !test-vault/.obsidian/plugins/table-editor-obsidian/.gitkeep
 
@@ -35,7 +35,7 @@ main.zip
 
 # ignore generated files
 main.js
-styles.css
+/styles.css
 
 yarn.lock
 

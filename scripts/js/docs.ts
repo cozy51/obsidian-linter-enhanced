@@ -36,8 +36,9 @@ function generateReadme() {
   }
 
   const readme = autogen_warning + readme_template.replace('{{RULES PLACEHOLDER}}', rules_list);
-  writeFileSync('README.md', readme);
-  console.log('README.md updated');
+  // README.md は Linter Enhanced 用なので、本家の README は別のファイルに出力する
+  writeFileSync(`${pathToDocsFolder}/README.upstream.md`, readme);
+  console.log('README.upstream.md updated');
 }
 
 function generateDocs() {

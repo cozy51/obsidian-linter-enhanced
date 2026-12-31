@@ -11,6 +11,9 @@ import { logsFromLastRun, setLogLevel } from '../utils/logger';
 import { getPath, setPath } from '../utils/nested-keyof';
 import { CustomCommandModal, AddFileExtensionModal, AddFileToIgnoreModal, AddFolderToIgnoreModal, CustomRegexModal } from './modals/add-list-entry-modals';
 import { createListManagementPage } from '../option';
+import { categoryDescription } from '../enhanced/ui/categories';
+import { getExampleItems } from '../enhanced/ui/example-item';
+import { getSearchAliases } from '../enhanced/ui/rule-item';
 
 const tabNameKeys: Record<RuleType | 'Custom' | 'Debug', LanguageStringKey> = {
   [RuleType.YAML]: 'tabs.names.yaml',
@@ -299,6 +302,7 @@ export class SettingTab extends PluginSettingTab {
     return {
       type: 'page',
       name: getTextInLanguage(tabNameKeys[ruleType]),
+      desc: categoryDescription(ruleType),
       items: rules.map((rule) => this.ruleToGroup(rule)),
     };
   }
@@ -309,10 +313,10 @@ export class SettingTab extends PluginSettingTab {
 
     const enabledItem: SettingGroupItem<LinterSettingsKeys> = {
       name: rule.getName(),
-      aliases: [rule.alias],
+      desc: richDescription(rule.getDescription()),
+      aliases: getSearchAliases(rule, enabled),
       render: (setting) => {
         setting
-          .setDesc(richDescription(rule.getDescription()))
           .addExtraButton((component) => component
             .setIcon('book-open')
             .onClick(() => {
@@ -332,7 +336,7 @@ export class SettingTab extends PluginSettingTab {
       },
     };
 
-    const items: SettingGroupItem<LinterSettingsKeys>[] = [enabledItem];
+    const items: SettingGroupItem<LinterSettingsKeys>[] = [enabledItem, ...getExampleItems<LinterSettingsKeys>(rule)];
     if (enabled) {
       for (let i = 1; i < rule.options.length; i++) {
         items.push(rule.options[i].getSettingDefinition(this.plugin, () => this.update()) as SettingGroupItem<LinterSettingsKeys>);
@@ -349,6 +353,7 @@ export class SettingTab extends PluginSettingTab {
     return {
       type: 'page',
       name: getTextInLanguage(tabNameKeys.Custom),
+      desc: categoryDescription('Custom'),
       items: [
         this.customCommandsPage(),
         this.customRegexesPage(),
@@ -472,6 +477,7 @@ export class SettingTab extends PluginSettingTab {
     return {
       type: 'page',
       name: getTextInLanguage(tabNameKeys.Debug),
+      desc: categoryDescription('Debug'),
       items,
     };
   }
