@@ -1,37 +1,62 @@
 name: Release Obsidian plugin
 
+# main の manifest.json のバージョンを上げると、そのバージョンのリリースを公開する。
+# BRAT は公開済みのリリースだけを見るため、下書きにはしない。
 on:
   push:
-    tags:
-      - "*"
+    branches: [ main ]
+  workflow_dispatch:
 
 permissions:
   id-token: write
   contents: write
   attestations: write
 
+concurrency:
+  group: release
+
 env:
   PLUGIN_NAME: linter-enhanced
+  GH_TOKEN: ${{ github.token }}
 
 jobs:
   build:
+    # workflow_dispatch で別のブランチから公開されるのを防ぐ
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
+
+      - name: Check whether this version is already released
+        id: version
+        run: |
+          version=$(jq -r .version manifest.json)
+          released=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate --jq '.[].tag_name')
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if grep -qxF "$version" <<< "$released"; then
+            echo "$version is already released"
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Use Node.js
+        if: steps.version.outputs.new == 'true'
         uses: actions/setup-node@v3
         with:
           node-version: "20.19.x"
 
-      - name: Build plugin and minfy css
+      - name: Test and build plugin and minify css
+        if: steps.version.outputs.new == 'true'
         run: |
           npm ci
+          npm test
           npm run build
           npm run minify-css
-      
+
       - name: Generate artifact attestation
+        if: steps.version.outputs.new == 'true'
         uses: actions/attest@v4
         with:
           subject-path: |
@@ -39,12 +64,14 @@ jobs:
             styles.css
 
       - name: Create Manual Install Zip
+        if: steps.version.outputs.new == 'true'
         run: |
           mkdir ${{ env.PLUGIN_NAME }}
           cp main.js manifest.json styles.css src/utils/default-misspellings.md ${{ env.PLUGIN_NAME }}
           zip -r ${{ env.PLUGIN_NAME }}.zip ${{ env.PLUGIN_NAME }}
 
-      - name: Run Obsidain scanner checks
+      - name: Run Obsidian scanner checks
+        if: steps.version.outputs.new == 'true'
         uses: obsidianmd/obsidian-workflows@v1
         with:
           mode: pr
@@ -52,19 +79,18 @@ jobs:
           node-version: "20.19.x"
 
       - name: Create release
+        if: steps.version.outputs.new == 'true'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          tag="${GITHUB_REF#refs/tags/}"
-
           prerelease=""
-          if [[ "$tag" == *-rc* ]]; then
+          if [[ "$VERSION" == *-* ]]; then
             prerelease="--prerelease"
           fi
 
-          gh release create "$tag" \
-            --title="$tag" \
+          gh release create "$VERSION" \
+            --target "$GITHUB_SHA" \
+            --title "$VERSION" \
             --generate-notes \
-            --draft \
             $prerelease \
             main.js manifest.json styles.css ${{ env.PLUGIN_NAME }}.zip

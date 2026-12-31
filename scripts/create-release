@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Creates release tag and push it to origin for the version in the package.json file
+# Creates release tag and push it to upstream for the version in the package.json file
 
 set -e
 
@@ -14,6 +14,6 @@ VERSION="${VERSION//\"/}"
 
 echo "Creating tag $VERSION"
 
-git tag -a "$VERSION" -m "$VERSION" && git push origin "$VERSION"
+git tag -a "$VERSION" -m "$VERSION" && git push --tags upstream
 
 echo "Finished creating release $VERSION"

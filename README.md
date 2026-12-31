@@ -19,13 +19,28 @@ Obsidianのノートの書式を整えるプラグイン[「Linter」](https://g
 
 ## 導入方法
 
-Obsidian 1.14.4以降が必要です。コミュニティプラグインの一覧には登録していないため、手動で導入します。
+Obsidian 1.14.4以降が必要です。コミュニティプラグインの一覧には登録していないため、BRATを使うか、手動で導入します。
+
+**本家の「Linter」とは同時に使えません。** 先に本家を無効にしてください。
+
+### BRATで導入する（おすすめ）
+
+[BRAT](https://github.com/TfTHacker/obsidian42-brat)は、一覧に登録されていないプラグインを導入・更新するためのプラグインです。新しいバージョンもBRATから更新できます。
+
+1. コミュニティプラグインの一覧から「BRAT」を導入して有効にします。
+2. BRATの設定で「Beta プラグインを追加」を押します。
+3. リポジトリの欄に `https://github.com/cozy51/obsidian-linter-enhanced` を入力し、バージョンは「最新バージョン」を選んで追加します。
+4. 設定の「コミュニティプラグイン」で「Linter Enhanced」が有効になっているか確認します。
+
+更新するときは、コマンドパレットで「BRAT: Plugins: Check for updates to all beta plugins and UPDATE」を実行します。BRATの設定で、起動時に自動で更新することもできます。更新しても、Linter Enhancedの設定は残ります。
+
+手動で導入済みの場合も、同じ手順でBRATに追加すれば、次からBRATで更新できます。
+
+### 手動で導入する
 
 1. [リリースページ](https://github.com/cozy51/obsidian-linter-enhanced/releases)から `linter-enhanced.zip` をダウンロードして展開します。
 2. 展開した `linter-enhanced` フォルダを、Vaultの `.obsidian/plugins/` に入れます。
 3. Obsidianを再起動し、設定の「コミュニティプラグイン」で「Linter Enhanced」を有効にします。
-
-**本家の「Linter」とは同時に使えません。** 先に本家を無効にしてください。
 
 ### 本家の設定を引き継ぐ
 
