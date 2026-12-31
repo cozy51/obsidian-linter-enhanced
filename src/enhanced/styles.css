@@ -1,0 +1,203 @@
+/**
+* Linter Enhanced の表示。
+* テーマに合わせて見た目が変わるよう、色と文字の大きさには Obsidian の CSS 変数だけを使う。
+*/
+
+/** カテゴリのアイコン **/
+.setting-item-info:has(> .setting-item-description > .linter-enhanced-category-icon) {
+  padding-inline-start: calc(var(--icon-size) + var(--size-4-3));
+  position: relative;
+}
+
+.linter-enhanced-category-icon {
+  color: var(--icon-color);
+  display: flex;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  position: absolute;
+  transform: translateY(-50%);
+}
+
+/** 具体例 **/
+.setting-item.linter-enhanced-examples {
+  display: block;
+  padding-block: var(--size-4-2);
+}
+
+.linter-enhanced-examples > details {
+  container-type: inline-size;
+}
+
+.linter-enhanced-examples summary {
+  color: var(--text-muted);
+  cursor: var(--cursor-link);
+  font-size: var(--font-ui-small);
+  width: fit-content;
+}
+
+.linter-enhanced-examples summary:hover {
+  color: var(--text-normal);
+}
+
+.linter-enhanced-example-count {
+  color: var(--text-faint);
+  margin-inline-start: var(--size-4-2);
+}
+
+.linter-enhanced-legend {
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--font-ui-smaller);
+  gap: var(--size-4-1) var(--size-4-3);
+  margin-block-start: var(--size-4-2);
+}
+
+.linter-enhanced-legend-item > .linter-enhanced-whitespace {
+  font-family: var(--font-monospace);
+  margin-inline-end: var(--size-4-1);
+  white-space: pre;
+}
+
+.linter-enhanced-legend-item > .mod-newline {
+  white-space: normal;
+}
+
+.linter-enhanced-example {
+  border-block-start: 1px solid var(--background-modifier-border);
+  margin-block-start: var(--size-4-3);
+  padding-block-start: var(--size-4-3);
+}
+
+.linter-enhanced-example-title {
+  color: var(--text-normal);
+  font-size: var(--font-ui-small);
+  font-weight: var(--font-semibold);
+}
+
+.linter-enhanced-example-options {
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--font-ui-smaller);
+  gap: var(--size-4-1);
+  margin-block-start: var(--size-4-1);
+}
+
+.linter-enhanced-example-option {
+  background-color: var(--background-modifier-hover);
+  border-radius: var(--radius-s);
+  color: var(--text-normal);
+  padding-inline: var(--size-4-1);
+}
+
+.linter-enhanced-example-panes {
+  display: grid;
+  gap: var(--size-4-2);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-block-start: var(--size-4-2);
+}
+
+.linter-enhanced-example-pane {
+  display: flex;
+  flex-direction: column;
+}
+
+.linter-enhanced-example-label {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  margin-block-end: var(--size-4-1);
+}
+
+.linter-enhanced-example-unchanged {
+  background-color: var(--background-modifier-hover);
+  border-radius: var(--radius-s);
+  margin-inline-start: var(--size-4-2);
+  padding-inline: var(--size-4-1);
+}
+
+.linter-enhanced-example-pane > pre {
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-s);
+  color: var(--text-normal);
+  flex: 1;
+  font-family: var(--font-monospace);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.6;
+  margin: 0;
+  overflow-x: auto;
+  padding: var(--size-4-2);
+  tab-size: 4;
+  user-select: text;
+  white-space: pre;
+}
+
+.linter-enhanced-example-note {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  margin-block-start: var(--size-4-2);
+}
+
+.linter-enhanced-examples del,
+.linter-enhanced-examples ins {
+  border-radius: 2px;
+  color: var(--text-normal);
+  text-decoration: none;
+}
+
+.linter-enhanced-examples del {
+  background-color: rgba(var(--color-red-rgb), 0.28);
+}
+
+.linter-enhanced-examples ins {
+  background-color: rgba(var(--color-green-rgb), 0.28);
+}
+
+.linter-enhanced-legend > del,
+.linter-enhanced-legend > ins {
+  padding-inline: var(--size-4-1);
+}
+
+/** 空白と改行。文字に記号を重ねるだけなので、コピーしても記号は含まれない **/
+.linter-enhanced-whitespace {
+  position: relative;
+}
+
+.linter-enhanced-whitespace::before {
+  color: var(--text-faint);
+  pointer-events: none;
+}
+
+.linter-enhanced-whitespace:not(.mod-newline)::before {
+  inset: 0;
+  position: absolute;
+  text-align: center;
+}
+
+.linter-enhanced-whitespace.mod-space::before {
+  content: '·';
+}
+
+.linter-enhanced-whitespace.mod-wide-space::before {
+  content: '□';
+}
+
+.linter-enhanced-whitespace.mod-tab::before {
+  content: '→';
+}
+
+.linter-enhanced-whitespace.mod-newline::before {
+  content: '↵';
+}
+
+:is(del, ins) > .linter-enhanced-whitespace::before {
+  color: var(--text-normal);
+}
+
+/** 幅が狭いときは、整形前と整形後を縦に並べる **/
+@container (max-width: 480px) {
+  .linter-enhanced-example-panes {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

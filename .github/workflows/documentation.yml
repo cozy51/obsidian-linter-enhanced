@@ -6,6 +6,8 @@ on:
   workflow_dispatch:
 jobs:
   deploy:
+    # 本家のドキュメントサイト用。Linter Enhanced では公開しない
+    if: github.repository == 'platers/obsidian-linter'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3

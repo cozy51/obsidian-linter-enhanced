@@ -11,6 +11,8 @@ permissions:
 
 jobs:
   notify-issues:
+    # 本家の Issue へのお知らせ用。Linter Enhanced では実行しない
+    if: github.repository == 'platers/obsidian-linter'
     name: Notify issues of release
     runs-on: ubuntu-latest
 

@@ -1,11 +1,11 @@
 {
-  "id": "obsidian-linter",
-  "name": "Linter",
-  "version": "2.0.0-rc-1",
+  "id": "linter-enhanced",
+  "name": "Linter Enhanced",
+  "version": "1.0.0",
   "minAppVersion": "1.14.4",
-  "description": "Formats and styles your notes. It can be used to format YAML tags, aliases, arrays, and metadata; footnotes; headings; spacing; math blocks; regular markdown contents like list, italics, and bold styles; and more with the use of custom rule options as well.",
-  "author": "Victor Tao",
-  "authorUrl": "https://github.com/platers",
-  "helpUrl": "https://platers.github.io/obsidian-linter/",
+  "description": "Linterを、日本語の説明と整形前後の具体例で分かりやすくしたプラグインです。プロパティ（YAML）、見出し、脚注、箇条書き、空白、改行などの書式を整えます。",
+  "author": "cozy51 (based on Linter by Victor Tao)",
+  "authorUrl": "https://github.com/cozy51",
+  "helpUrl": "https://github.com/cozy51/obsidian-linter-enhanced#readme",
   "isDesktopOnly": false
 }

@@ -14,7 +14,7 @@ if you want to view the source, please visit the github repository of this plugi
 */
 `;
 
-const testVaultPluginPath = "test-vault/.obsidian/plugins/obsidian-linter";
+const testVaultPluginPath = "test-vault/.obsidian/plugins/linter-enhanced";
 const dummyMocksForDocsAndWorker = `
 document = {
   createElement: function () { },

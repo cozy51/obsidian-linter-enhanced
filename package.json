@@ -1,6 +1,6 @@
 {
-  "name": "obsidian-linter",
-  "version": "2.0.0-rc-1",
+  "name": "obsidian-linter-enhanced",
+  "version": "1.0.0",
   "description": "Enforces consistent markdown styling for Obsidian (https://obsidian.md). It can be used to format YAML tags, aliases, arrays, and metadata; footnotes; headings; spacing; math blocks; regular markdown contents like list, italics, and bold styles; and more with the use of custom rule options as well.",
   "main": "main.js",
   "engines": {
@@ -19,7 +19,7 @@
     "compile": "npm run build && npm run docs && npm run lint && npm run test",
     "lint": "npx eslint --fix",
     "clear-jest": "jest --clearCache",
-    "minify-css": "postcss src/styles.css -o styles.css"
+    "minify-css": "cat src/styles.css src/enhanced/styles.css | postcss -o styles.css"
   },
   "keywords": [],
   "author": "",
