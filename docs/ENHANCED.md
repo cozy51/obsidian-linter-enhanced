@@ -33,8 +33,7 @@ Linter Enhancedは、[platers/obsidian-linter](https://github.com/platers/obsidi
 | `src/main.ts` | 本家と同時に有効なときの警告の呼び出し |
 | `manifest.json`、`manifest-beta.json`、`versions.json`、`package.json`、`package-lock.json` | 名前、ID、バージョン、CSSの結合 |
 | `scripts/js/docs.ts` | 本家のREADMEの出力先を `docs/README.upstream.md` に変更 |
-| `scripts/create-release` | タグのpush先を `origin` に変更 |
-| `.github/workflows/` | 対象ブランチに `main` を追加。リリースのファイル名を変更。本家専用の処理は、このリポジトリでは実行しない |
+| `.github/workflows/` | 対象ブランチに `main` を追加。リリースは、`main` のバージョンが上がったときに自動で公開する。本家専用の処理は、このリポジトリでは実行しない |
 | `esbuild.config.mjs`、`.gitignore`、`test-vault/` | プラグインのフォルダ名 |
 | `README.md` | 日本語で新しく作成 |
 
@@ -116,14 +115,25 @@ npx jest __tests__/enhanced -u
 
 ## リリース
 
-1. `package.json`、`manifest.json`、`manifest-beta.json` のバージョンを上げ、`versions.json` に、そのバージョンと必要なObsidianのバージョンを追加します。
-2. `main` にマージします。
-3. マージ後の `main` でタグを作ります。
+`main` にある `manifest.json` のバージョンがまだリリースされていなければ、GitHub Actionsがテストとビルドをして、リリースを自動で公開します。BRATの利用者には、このリリースが更新として届きます。バージョンを上げないマージでは、何も公開されません。
+
+1. 作業ブランチで、次のバージョンを指定して実行します。関係するファイルのバージョンが更新され、コミットとpushまで行われます（`jq` が必要です）。
 
    ```bash
-   bash scripts/create-release
+   bash scripts/pre-regular-release 1.0.1
    ```
 
-4. GitHub Actionsがリリースの下書きを作ります。内容を確認して公開します。
+2. PRを作り、`main` にマージします。
+3. [Actions](https://github.com/cozy51/obsidian-linter-enhanced/actions)の「Release Obsidian plugin」が成功し、リリースが公開されたことを確認します。失敗した場合は、原因を直してから、同じ画面で再実行します。
+
+BRATに正しく届けるために、次の点を守ります。
+
+- バージョンは必ず前より大きくします。BRATは、導入済みのバージョンより大きい場合だけ更新します。
+- バージョンの先頭に `v` を付けません。タグには `manifest.json` のバージョンがそのまま使われます。
+- リリースには `main.js`、`manifest.json`、`styles.css` を必ず添付します（自動で添付されます）。
+- 下書きのリリースはBRATから見えません。
+- `1.1.0-beta.1` のように `-` を含むバージョンはプレリリースになります。BRATの利用者にはプレリリースも届きます。
+
+`scripts/create-release` は本家用なので使いません。
 
 ビルドで作られる `main.js` と `styles.css` は、リポジトリには含めません。
